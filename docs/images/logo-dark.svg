@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 50 340 350" role="img" aria-label="AndroidLabs">
+  <defs>
+    <clipPath id="flask-inside">
+      <path d="M180 108 V178 L106 330 Q94 362 132 364 H328 Q366 362 354 330 L280 178 V108 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#flask-inside)" fill="#7bc24a">
+    <path d="M118 366 A112 98 0 0 1 342 366 Z"/>
+    <circle cx="242" cy="134" r="11"/>
+    <circle cx="217" cy="179" r="12"/>
+    <circle cx="240" cy="219" r="20"/>
+  </g>
+  <g stroke="#7bc24a" stroke-width="9" stroke-linecap="round">
+    <line x1="163" y1="254" x2="183" y2="286"/>
+    <line x1="297" y1="254" x2="277" y2="286"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="175" cy="327" r="12"/>
+    <circle cx="285" cy="327" r="12"/>
+  </g>
+  <g fill="none" stroke="#e9ecee" stroke-width="17" stroke-linejoin="round">
+    <rect x="152" y="72" width="156" height="32" rx="16"/>
+    <path d="M178 104 V176 L100 330 Q84 372 132 374 H328 Q376 372 360 330 L282 176 V104"/>
+  </g>
+</svg>

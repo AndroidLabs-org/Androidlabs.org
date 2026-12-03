@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AndroidLabs releases</title>
+  <subtitle>New versions of the AndroidLabs apps</subtitle>
+  <link href="https://androidlabs.org/releases.xml" rel="self"/>
+  <link href="https://androidlabs.org/"/>
+  <id>https://androidlabs.org/releases.xml</id>
+  <updated>2026-11-23T17:13:28Z</updated>
+  <author><name>AndroidLabs</name></author>
+  <entry>
+    <title>Termux Secondary User 0.118.3-mu1</title>
+    <link href="https://androidlabs.org/apps/termux-secondary-user/releases/#v0.118.3-mu1"/>
+    <id>https://github.com/AndroidLabs-org/termux-secondary-user-patcher/releases/tag/v0.118.3-mu1</id>
+    <updated>2026-11-23T17:13:28Z</updated>
+    <content type="text">## Termux Secondary User Patcher 0.118.3-mu1
+
+Official Termux **v0.118.3** with the secondary-user patch set applied. This is the first release.
+
+### What it does
+Makes Termux (`com.termux`) start and run in Android secondary users, using a process-local bind
+mount set up through Magisk. User 0 is unchanged and never asks for root.
+
+### Before you install
+- Clean install, no data migration. Uninstall official Termux and its plugins in every user first (official plugins cannot be installed next to this build, see Plugins).
+- Magisk, with **Multiuser Mode = User-Independent or Device Owner Managed** (the default, Device Owner Only,
+  blocks every secondary user) and **Mount Namespace Mode = Inherit Namespace**. See the README.
+- Pick the APK for your device (`arm64-v8a` for almost every phone).
+
+### Tested
+- Release build, signature and certificate fingerprint.
+- Real device (Google Pixel 8a, Android 17, Magisk 31.1, 18 Nov 2026, test build): secondary users
+  10 and 11 (also at once), `TERMUX__USER_ID`, `pkg update` and package install, storage setup,
+  Device Owner Managed and User-Independent modes; user 0 normal, no root request.
+- Emulator (Android 14, Magisk 26.4): root mapping, user 0, and a secondary user without root
+  (clear setup screen, clean refusal, no crash).
+
+### Not tested yet
+- KernelSU/APatch, work profiles, cold `RUN_COMMAND`, other devices and Android versions.
+- Magisk 31.1 has no interactive root prompt: grant Termux root in the Superuser tab first (see the README).
+
+### Plugins
+Not supported in secondary users in this release. Six official plugins were tested in a secondary user on an emulator and only Termux:Styling works. No plugin is shipped. See the README, section Plugins.
+
+### Known limitations
+See the README: the mapping lasts as long as the Termux process, the first launch can wait for the
+Magisk prompt, and `targetSdk 28` is inherited from upstream.
+
+Verify the download with `SHA256SUMS.txt`, `gh attestation verify` and the certificate fingerprint in
+the README.</content>
+  </entry>
+  <entry>
+    <title>Termux Vault 1.0.0</title>
+    <link href="https://androidlabs.org/apps/termux-vault/releases/#v1.0.0"/>
+    <id>https://github.com/AndroidLabs-org/TermuxVault/releases/tag/v1.0.0</id>
+    <updated>2026-11-01T09:15:17Z</updated>
+    <content type="text">First public release.
+* Encrypted vault for Termux commands (AES-256-GCM, Argon2id), with optional Class 3 biometric unlock.
+* Run a command with one tap after you unlock; Termux receives it through an authenticated one-time handoff.
+* Completion notifications, widget and Tasker support, encrypted backup and restore.</content>
+  </entry>
+  <entry>
+    <title>Filewall 1.0.0</title>
+    <link href="https://androidlabs.org/apps/filewall/releases/#v1.0.0"/>
+    <id>https://github.com/AndroidLabs-org/Filewall/releases/tag/v1.0.0</id>
+    <updated>2026-10-13T20:45:39Z</updated>
+    <content type="text">First public release.
+* SAF document provider backed by the app&#x27;s private storage.
+* Per-app, per-folder and per-file rules, with time limits and block rules.
+* App PIN with throttling, optional biometric unlock, screenshots blocked on protected screens.
+* Access requests with batch decisions, and an optional filterable, exportable access log.</content>
+  </entry>
+  <entry>
+    <title>AppListBackup 2.0.3</title>
+    <link href="https://androidlabs.org/apps/applistbackup/releases/#v2.0.3"/>
+    <id>https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v2.0.3</id>
+    <updated>2026-10-09T11:04:25Z</updated>
+    <content type="text">New
+* Exclude specific apps from backups (Settings &gt; Excluded apps).
+* Choose which fields are exported (Settings &gt; Exported fields). Leaving out app icons makes HTML backups much smaller.
+* Optional &quot;latest&quot; backup file: a fixed file name that always holds the most recent backup, alongside the timestamped ones.
+* Set a default sort field and order (Settings &gt; Sort).
+* Share a backup from the viewer, which now opens automatically after a backup completes.
+* Separate toggles for user, system and disabled apps.
+* Copy rows from the Markdown and CSV previews.
+* Licence information and the app version code shown in Settings.
+
+
+Improved
+* Backups started from Tasker, Locale plugins or a broadcast intent now run reliably on Android 12 and later (they are scheduled through WorkManager instead of starting a service from the background).
+* Redesigned Settings with better TalkBack support and fewer focus stops.
+* Unified Markdown and CSV formatting; opening Markdown files no longer freezes the UI.
+* Full folder path shown for Storage Access Framework (SAF) locations; cloud folders (e.g. Google Drive) show their real name.
+* The file extension (&quot;md&quot;, &quot;csv&quot;, &quot;html&quot;) is accepted as a format name in Tasker and broadcast actions.
+* Note clarifying that HTML backups contain more detail than CSV or Markdown.
+
+
+Fixed
+* Backups started from Tasker, Locale or a broadcast silently did nothing on Android 12+.
+* Disabled apps were reported as enabled (#70, #4).
+* The backup folder setting was lost after a temporary storage error, which stopped all later backups.
+* Crash when the backup folder permission had been revoked.
+* Crash when no app was available to handle a tapped link (#75).
+* The &quot;Backup now&quot; button in the viewer did not show progress while a backup was running.
+* Latest-backup detection and installer names across Android versions.</content>
+  </entry>
+  <entry>
+    <title>AppListBackup 2.0.2</title>
+    <link href="https://androidlabs.org/apps/applistbackup/releases/#v2.0.2"/>
+    <id>https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v2.0.2</id>
+    <updated>2025-04-14T04:55:23Z</updated>
+    <content type="text">No notes were published for this version.</content>
+  </entry>
+  <entry>
+    <title>AppListBackup 2.0.1</title>
+    <link href="https://androidlabs.org/apps/applistbackup/releases/#v2.0.1"/>
+    <id>https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v2.0.1</id>
+    <updated>2025-04-11T14:42:14Z</updated>
+    <content type="text">No notes were published for this version.</content>
+  </entry>
+  <entry>
+    <title>AppListBackup 2.0.0</title>
+    <link href="https://androidlabs.org/apps/applistbackup/releases/#v2.0.0"/>
+    <id>https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v2.0.0</id>
+    <updated>2025-04-09T06:57:22Z</updated>
+    <content type="text">No notes were published for this version.</content>
+  </entry>
+  <entry>
+    <title>AppListBackup 1.0.5</title>
+    <link href="https://androidlabs.org/apps/applistbackup/releases/#v1.0.5"/>
+    <id>https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0.5</id>
+    <updated>2024-11-29T08:51:40Z</updated>
+    <content type="text">No notes were published for this version.</content>
+  </entry>
+  <entry>
+    <title>AppListBackup 1.0.4</title>
+    <link href="https://androidlabs.org/apps/applistbackup/releases/#v1.0.4"/>
+    <id>https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0.4</id>
+    <updated>2024-11-27T06:58:16Z</updated>
+    <content type="text">No notes were published for this version.</content>
+  </entry>
+  <entry>
+    <title>AppListBackup 1.0.3</title>
+    <link href="https://androidlabs.org/apps/applistbackup/releases/#v1.0.3"/>
+    <id>https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0.3</id>
+    <updated>2024-09-12T11:19:29Z</updated>
+    <content type="text">No notes were published for this version.</content>
+  </entry>
+  <entry>
+    <title>AppListBackup 1.0.2</title>
+    <link href="https://androidlabs.org/apps/applistbackup/releases/#v1.0.2"/>
+    <id>https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0.2</id>
+    <updated>2024-07-30T04:19:05Z</updated>
+    <content type="text">No notes were published for this version.</content>
+  </entry>
+  <entry>
+    <title>AppListBackup 1.0.1</title>
+    <link href="https://androidlabs.org/apps/applistbackup/releases/#v1.0.1"/>
+    <id>https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0.1</id>
+    <updated>2024-07-26T07:37:51Z</updated>
+    <content type="text">No notes were published for this version.</content>
+  </entry>
+  <entry>
+    <title>AppListBackup 1.0</title>
+    <link href="https://androidlabs.org/apps/applistbackup/releases/#v1.0"/>
+    <id>https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0</id>
+    <updated>2024-07-22T10:04:40Z</updated>
+    <content type="text">No notes were published for this version.</content>
+  </entry>
+</feed>

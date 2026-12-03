@@ -1,0 +1,27 @@
+# AndroidLabs
+
+> Clean, free, open-source tools for Android. No accounts, no trackers, GPL-3.0, built by F-Droid from public source.
+
+AndroidLabs publishes privacy-focused Android apps. Each app asks for the fewest permissions it can, has no analytics or ads, and ships with its full source code. Contact: info@androidlabs.org. Source: https://github.com/AndroidLabs-org
+
+## Projects
+
+- [Filewall](https://androidlabs.org/apps/filewall/): A file firewall for Android: choose which apps may read, write or list your files, with per-request approval, rules and access logs. No root, no internet permission. Package `org.androidlabs.filewall`, version 1.0.0, Android 10+. Download: https://f-droid.org/packages/org.androidlabs.filewall/ Source: https://github.com/AndroidLabs-org/Filewall
+- [Termux Vault](https://androidlabs.org/apps/termux-vault/): Keep sensitive Termux commands encrypted with AES-256-GCM and Argon2id, and run them with one tap after you unlock. Optional Class 3 biometrics. Package `org.androidlabs.termuxvault`, version 1.0.0, Android 11+. Download: https://f-droid.org/packages/org.androidlabs.termuxvault/ Source: https://github.com/AndroidLabs-org/TermuxVault
+- [AppListBackup](https://androidlabs.org/apps/applistbackup/): Create a backup list of your installed Android apps as HTML, CSV or Markdown. Works with Tasker and broadcast intents. No root needed. Package `org.androidlabs.applistbackup`, version 2.0.3, Android 9+. Download: https://f-droid.org/packages/org.androidlabs.applistbackup/ Source: https://github.com/AndroidLabs-org/AppListBackup
+- [Termux Secondary User](https://androidlabs.org/apps/termux-secondary-user/): A patch set that makes official Termux run in Android secondary users and GrapheneOS profiles, through a process-local Magisk bind mount. User 0 is unchanged. Package `com.termux`, version 0.118.3-mu1, Android, rooted with Magisk in secondary users. Download: https://github.com/AndroidLabs-org/termux-secondary-user-patcher/releases Source: https://github.com/AndroidLabs-org/termux-secondary-user-patcher
+
+## Rules
+
+- No accounts: nothing to sign up for.
+- No trackers: no analytics SDKs, no ads, no telemetry.
+- Least permission: every permission is listed, with the reason.
+- Source first: GPL-3.0, built by F-Droid from public code.
+
+## Updates
+
+- [Release feed](https://androidlabs.org/releases.xml): every published version, as Atom.
+
+## Full text
+
+- [llms-full.txt](https://androidlabs.org/llms-full.txt): the complete text of every project page, with the questions and answers.

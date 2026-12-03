@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termux Secondary User version history and changelog | AndroidLabs</title>
+<meta name="description" content="Every published version of Termux Secondary User, with release notes and download files. The latest is 0.118.3-mu1, released 23 November 2026.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png?v=5" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="../../../assets/style.css?v=13">
+<!-- seo -->
+<link rel="canonical" href="https://androidlabs.org/apps/termux-secondary-user/releases/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0d0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="AndroidLabs releases" href="/releases.xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AndroidLabs">
+<meta property="og:title" content="Termux Secondary User version history and changelog | AndroidLabs">
+<meta property="og:description" content="Every published version of Termux Secondary User, with release notes and download files. The latest is 0.118.3-mu1, released 23 November 2026.">
+<meta property="og:url" content="https://androidlabs.org/apps/termux-secondary-user/releases/">
+<meta property="og:image" content="https://androidlabs.org/assets/img/og-termux-secondary-user.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AndroidLabs: software that asks for less">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Termux Secondary User version history and changelog | AndroidLabs">
+<meta name="twitter:description" content="Every published version of Termux Secondary User, with release notes and download files. The latest is 0.118.3-mu1, released 23 November 2026.">
+<meta name="twitter:image" content="https://androidlabs.org/assets/img/og-termux-secondary-user.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AndroidLabs","item":"https://androidlabs.org/"},{"@type":"ListItem","position":2,"name":"Termux Secondary User","item":"https://androidlabs.org/apps/termux-secondary-user/"},{"@type":"ListItem","position":3,"name":"Version history","item":"https://androidlabs.org/apps/termux-secondary-user/releases/"}]},{"@type":"Organization","@id":"https://androidlabs.org/#org","name":"AndroidLabs","url":"https://androidlabs.org/","logo":"https://androidlabs.org/assets/img/icon-512.png","email":"info@androidlabs.org","sameAs":["https://github.com/AndroidLabs-org"]}]}</script>
+<!-- /seo -->
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../../../" aria-label="AndroidLabs home">
+      <img class="mark" src="../../../assets/img/logo.svg?v=13" width="30" height="31" alt="">
+      <span class="brand-text">ANDROID/LABS</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../../#apps">Apps</a>
+      <a href="../../../#protocol">Protocol</a>
+      <a href="../../../#lab">The lab</a>
+      <a href="../../../#verify">Verify</a>
+      <a href="../../../#contact">Contact</a>
+      <a class="btn-source" href="https://github.com/AndroidLabs-org" rel="noopener noreferrer"><span aria-hidden="true">&lt;&gt;</span> Source</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="dhero wrap">
+  <p class="crumb"><a href="../../../">~/androidlabs</a> / <a href="../../../#apps">apps</a> / <a href="../">termux-secondary-user</a> / releases</p>
+  <p class="kicker">// File 04 &middot; Change log</p>
+  <h1>Termux Secondary User version history</h1>
+  <p class="lede">Every published version, newest first, with its release notes and files. The list is refreshed from the project's public releases on GitHub.</p>
+  <div class="cta"><a class="btn btn-primary" href="../">About Termux Secondary User &rarr;</a><a class="btn btn-ghost" href="/releases.xml">Release feed &rarr;</a></div>
+</section>
+<div class="wrap dbody">
+<section class="dsec" id="v0.118.3-mu1"><p class="label">// 23 November 2026</p><h2>Version 0.118.3-mu1</h2><div class="rel"><p class="rel-meta">Released <time datetime="2026-11-23">23 November 2026</time> &middot; <a href="https://github.com/AndroidLabs-org/termux-secondary-user-patcher/releases/tag/v0.118.3-mu1" rel="noopener noreferrer">On GitHub &rarr;</a></p><p>Official Termux <b>v0.118.3</b> with the secondary-user patch set applied. This is the first release.</p><h3>What it does</h3><p>Makes Termux (<code>com.termux</code>) start and run in Android secondary users, using a process-local bind mount set up through Magisk. User 0 is unchanged and never asks for root.</p><h3>Before you install</h3><ul class="list"><li>Clean install, no data migration. Uninstall official Termux and its plugins in every user first (official plugins cannot be installed next to this build, see Plugins).</li><li>Magisk, with <b>Multiuser Mode = User-Independent or Device Owner Managed</b> (the default, Device Owner Only, blocks every secondary user) and <b>Mount Namespace Mode = Inherit Namespace</b>. See the README.</li><li>Pick the APK for your device (<code>arm64-v8a</code> for almost every phone).</li></ul><h3>Tested</h3><ul class="list"><li>Release build, signature and certificate fingerprint.</li><li>Real device (Google Pixel 8a, Android 17, Magisk 31.1, 18 Nov 2026, test build): secondary users 10 and 11 (also at once), <code>TERMUX__USER_ID</code>, <code>pkg update</code> and package install, storage setup, Device Owner Managed and User-Independent modes; user 0 normal, no root request.</li><li>Emulator (Android 14, Magisk 26.4): root mapping, user 0, and a secondary user without root (clear setup screen, clean refusal, no crash).</li></ul><h3>Not tested yet</h3><ul class="list"><li>KernelSU/APatch, work profiles, cold <code>RUN_COMMAND</code>, other devices and Android versions.</li><li>Magisk 31.1 has no interactive root prompt: grant Termux root in the Superuser tab first (see the README).</li></ul><h3>Plugins</h3><p>Not supported in secondary users in this release. Six official plugins were tested in a secondary user on an emulator and only Termux:Styling works. No plugin is shipped. See the README, section Plugins.</p><h3>Known limitations</h3><p>See the README: the mapping lasts as long as the Termux process, the first launch can wait for the Magisk prompt, and <code>targetSdk 28</code> is inherited from upstream.</p><p>Verify the download with <code>SHA256SUMS.txt</code>, <code>gh attestation verify</code> and the certificate fingerprint in the README.</p><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/termux-secondary-user-patcher/releases/download/v0.118.3-mu1/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt</a><span>1 kB</span></li><li><a href="https://github.com/AndroidLabs-org/termux-secondary-user-patcher/releases/download/v0.118.3-mu1/Termux-Secondary-User-0.118.3-mu1-arm64-v8a.apk" rel="noopener noreferrer">Termux-Secondary-User-0.118.3-mu1-arm64-v8a.apk</a><span>29.9 MB</span></li><li><a href="https://github.com/AndroidLabs-org/termux-secondary-user-patcher/releases/download/v0.118.3-mu1/Termux-Secondary-User-0.118.3-mu1-armeabi-v7a.apk" rel="noopener noreferrer">Termux-Secondary-User-0.118.3-mu1-armeabi-v7a.apk</a><span>27.1 MB</span></li><li><a href="https://github.com/AndroidLabs-org/termux-secondary-user-patcher/releases/download/v0.118.3-mu1/Termux-Secondary-User-0.118.3-mu1-source.tar.gz" rel="noopener noreferrer">Termux-Secondary-User-0.118.3-mu1-source.tar.gz</a><span>1.8 MB</span></li><li><a href="https://github.com/AndroidLabs-org/termux-secondary-user-patcher/releases/download/v0.118.3-mu1/Termux-Secondary-User-0.118.3-mu1-universal.apk" rel="noopener noreferrer">Termux-Secondary-User-0.118.3-mu1-universal.apk</a><span>108.6 MB</span></li><li><a href="https://github.com/AndroidLabs-org/termux-secondary-user-patcher/releases/download/v0.118.3-mu1/Termux-Secondary-User-0.118.3-mu1-x86.apk" rel="noopener noreferrer">Termux-Secondary-User-0.118.3-mu1-x86.apk</a><span>29.1 MB</span></li><li><a href="https://github.com/AndroidLabs-org/termux-secondary-user-patcher/releases/download/v0.118.3-mu1/Termux-Secondary-User-0.118.3-mu1-x86_64.apk" rel="noopener noreferrer">Termux-Secondary-User-0.118.3-mu1-x86_64.apk</a><span>29.9 MB</span></li></ul></div></section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-l"><img src="../../../assets/img/logo.svg?v=13" width="22" height="23" alt=""><p>ANDROID/LABS &middot; NO COOKIES ON THIS SITE<br>COPYLEFT &middot; ALL RIGHTS REVERSED &middot; <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener noreferrer">GPL-3.0</a></p></div>
+    <p class="foot-r">Not affiliated with Google or the Termux project. Android is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</p>
+  </div>
+</footer>
+</body>
+</html>

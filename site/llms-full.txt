@@ -1,0 +1,749 @@
+# AndroidLabs: full text
+
+> https://androidlabs.org/ . Free, open-source Android apps under GPL-3.0. No accounts, no trackers.
+
+~/androidlabs / apps / filewall
+
+// File 01 · Declassified
+
+# Filewall
+
+org.androidlabs.filewall
+
+A firewall for your files. Every app knocks. You decide who enters.
+
+Filewall keeps your files in its own private storage and lets other apps reach them only through your rules. It plugs into Android's built-in file picker, so apps need no special support.
+
+- No internet permission
+- No root
+- Android 10+
+
+F-Droid →Source →Releases →
+
+Spec sheet
+
+Package | org.androidlabs.filewall
+
+Version | 1.0.0
+
+Released | 13 October 2026
+
+License | GPL-3.0
+
+Requires | Android 10 or newer
+
+Network | None. The Internet permission is not declared.
+
+Root | Not needed
+
+Language | English
+
+// Key idea
+
+## Every app knocks. You decide who enters.
+
+- 01An app opens Filewall through the system file picker.
+
+- 02Your rules are checked top to bottom. First match wins.
+
+- 03No rule? You get a request card: allow for a while, decline, or block.
+
+Access request
+
+Gallery Pro wants to read
+
+/Documents/contracts/lease.pdf
+15 min1 hour1 dayAlways
+
+AllowDeclineBlock
+
+// The problem
+
+## Android storage access is too broad
+
+Android's storage permissions are coarse. An app that holds media access or "All files access" can often read far more than the one file it needs: contracts, ID scans, tax documents, private photos. You cannot say "this app may read this one folder, for one hour", and Android keeps no record you can read of what an app opened.
+Filewall turns that around. Sensitive files live in Filewall's own private storage, where no other app can reach them directly. Apps get to them only through Android's system file picker, and every request is checked against your rules first. No rule means no access until you decide.
+Because it uses the Storage Access Framework that Android already has, it needs no root, no Shizuku, no VPN trick and no accessibility service. And because it does not declare the Internet permission, it cannot send your files or your logs anywhere.
+
+// Audience
+
+## Who it is for
+
+- You keep documents on your phone that a photo editor, a messenger or a scanner app has no business reading.
+- You want to give an app one file or one folder for a limited time, and have the access end without your help.
+- You want a record of which app tried to open which file, and whether it was allowed.
+- You hand your phone to other people and want file access behind a PIN.
+- You are looking for an open-source, offline alternative to "secure folder" features that are tied to an account or a phone brand.
+
+// Briefing
+
+## What it is
+
+Filewall is a storage location that other apps open through the system file picker (the Storage Access Framework). Every request passes through your rules first, the way a network firewall checks packets. Nothing reaches your files unless a rule, or you, allow it.
+
+// Procedure
+
+## How a request is handled
+
+- 01An app, or you in the system file picker, opens Filewall as a storage location.
+
+- 02Filewall checks your rules from top to bottom. The first match applies.
+
+- 03No rule covers it? You get a notification and a request card. Allow it for a time you choose (this creates a rule), decline it, or block the app for a time you choose. One decision can answer a whole batch of requests.
+
+- 04With a PIN set, other apps' access asks for it too. It stays unlocked until the screen locks.
+
+// Capabilities
+
+## What it does
+
+- Rules per app, per folder or per file: allow read, write or list, or block. A rule can extend to subfolders.
+- Time-limited rules that expire on their own.
+- Optional PIN, with fingerprint or face unlock. Wrong PINs lock you out for longer each time.
+- An optional access log of what each app tried and why it was allowed or denied. Filter it, export it as CSV, or switch it off.
+- Silence mode: no dialogs or notifications, rules still enforced and logged.
+- No account, no analytics, no network access.
+
+// Known limits
+
+## Read before you rely on it
+
+- The PIN is off until you set it. Without it, anyone who opens the app can change the rules.
+- There is no PIN recovery. Lose it and you are locked out of the app.
+- Write on a folder also allows deleting it, with everything inside, including items that have no rule of their own.
+- "Disable protection" turns block rules off. Use it only briefly.
+- Your files live only in Filewall's private storage. Uninstalling or clearing its data deletes them, and they are not part of Android's cloud backup. Keep copies elsewhere.
+- Filewall does not encrypt anything. It protects against other apps and accidental exposure on an unlocked device, not against root access or forensic tools.
+
+// Permissions
+
+## Every permission, and why
+
+Permission | Why | 
+POST_NOTIFICATIONS | Tells you about access requests and blocked access. Optional. | 
+USE_BIOMETRIC | Fingerprint or face unlock in addition to the PIN. Optional. | 
+RECEIVE_BOOT_COMPLETED | Ends any open authentication session when the device restarts. | 
+QUERY_ALL_PACKAGES | Lists your installed apps when you create a rule, and shows the name and icon of the app asking for access. Nothing is stored or sent anywhere. | 
+
+Two more entries come from libraries: USE_FINGERPRINT (the pre-Android 9 name of the biometric permission) and an internal receiver permission only Filewall itself can hold. Only the system file picker can reach Filewall's storage: it is protected by the system-only MANAGE_DOCUMENTS permission.
+
+// Verification
+
+## Check the signature
+
+Every release is signed with the same key. Before installing an APK from GitHub:
+apksigner verify --print-certs Filewall-v1.0.0.apk
+The SHA-256 digest of the signing certificate must be:
+845fe51c222dcfd69fd9fb0a8f1ad2e313c08ab95f6b261c2f8c3265e2b6715e
+
+// Field guide
+
+## How to stop an Android app from reading all your files
+
+Start with what Android gives you. On Android 14 and newer, the photo permission dialog offers Select photos and videos instead of full access: take it. Under Settings > Apps > Special app access > All files access, switch off every app that does not need it. And prefer apps that open files through the system file picker, because they never hold broad storage access in the first place.
+What Android cannot do is make a rule for one folder, put a time limit on it, or show you afterwards what was opened. For the files where that matters, use Filewall:
+
+- 01Install Filewall from F-Droid and set a PIN in its settings. The PIN is off until you set it.
+
+- 02Put the files you want to protect into Filewall. It appears as a storage location in Android's file picker, next to Downloads and your cloud drives.
+
+- 03When an app needs one of those files, choose Filewall as the location in the picker that the app opens.
+
+- 04Filewall shows a request card with the app's name and the file. Allow it for a time you choose, decline it, or block the app.
+
+- 05Look at the access log from time to time. It lists what each app asked for and whether it got it.
+
+Filewall protects what you keep inside it. Files in Downloads or DCIM stay under Android's normal rules until you move them in. It works with any app that opens or saves files through the system picker, and the app does not need to know that Filewall exists.
+
+// Latest release
+
+## Version 1.0.0
+
+Released 13 October 2026 · Version history → · On GitHub → · Feed →
+First public release.
+
+- SAF document provider backed by the app's private storage.
+- Per-app, per-folder and per-file rules, with time limits and block rules.
+- App PIN with throttling, optional biometric unlock, screenshots blocked on protected screens.
+- Access requests with batch decisions, and an optional filterable, exportable access log.
+
+### Files
+
+- Filewall-v1.0.0.apk3.7 MB
+Taken from the project's public release on GitHub when this page was built.
+
+---
+
+~/androidlabs / apps / termux-vault
+
+// File 02 · Declassified
+
+# Termux Vault
+
+org.androidlabs.termuxvault
+
+Encrypted Termux commands. Unlock, tap, run. Nothing sits in plain text.
+
+Some shell commands carry secrets: a token in a curl header, a VPN password, an rsync line that points at your server. Termux Vault keeps each one encrypted and hands it to Termux only after you unlock.
+
+- AES-256-GCM
+- Argon2id
+- Class 3 biometric
+- Android 11+
+
+F-Droid →Source →Releases →
+
+Spec sheet
+
+Package | org.androidlabs.termuxvault
+
+Version | 1.0.0
+
+Released | 1 November 2026
+
+License | GPL-3.0-only
+
+Requires | Android 11 or newer, and Termux in the same profile
+
+Encryption | AES-256-GCM per command, Argon2id key derivation
+
+Unattended runs | Never. Widgets and Tasker only show an unlock prompt.
+
+// Key idea
+
+## The secret runs. It never lands.
+
+- 01Tap a command and unlock with your passphrase or a Class 3 biometric.
+
+- 02Termux and the vault prove two one-time tokens to each other.
+
+- 03The command travels through memory and a pipe. Never a file, an argument or an Intent. Then it is wiped.
+
+handoff.log
+
+vault unlock · argon2idokvault termux certificatetrustedvault listen 127.0.0.1one-timetermux prove token A · Bokvault send via pipevault wipe0x00termux exit status0deadline 12 s · nothing written to disk
+
+// The problem
+
+## Secrets in shell commands end up in plain text
+
+The commands people run most often in Termux are the ones that carry secrets: a curl call with an API token in the header, a VPN login with its password, an rsync or ssh line that names your server. To avoid retyping them, they get saved in shell history, in a notes app, in a script or in a home-screen shortcut. All of those are plain text.
+Termux Vault stores each command encrypted with AES-256-GCM, under a key derived from your passphrase with Argon2id. A command is decrypted only after you unlock, handed to Termux through memory and a pipe, and wiped. It is never written to a file, passed as a process argument, placed in an Intent or left in shell history.
+It is not a password manager and not a terminal. It does one thing: it lets you run a sensitive command with a tap and an unlock, without that command ever being stored in clear text on the phone.
+
+// Audience
+
+## Who it is for
+
+- You call an API from Termux and the token sits in the command.
+- You connect to a VPN, a server or a NAS from your phone with a password or a key path in the command line.
+- You use home-screen shortcuts or Tasker to start Termux scripts and do not want the secret inside the script.
+- You want to move your saved commands to a new phone as one encrypted backup.
+
+// Briefing
+
+## What it is
+
+Shell history, notes apps and home-screen shortcuts all keep secrets in clear text. Termux Vault keeps each command encrypted with AES-256-GCM. To edit, delete or run one, you unlock your vault with your passphrase, or with an optional strong biometric. Termux Vault then hands the decrypted command straight to Termux and wipes its own copy from memory.
+Not affiliated with or endorsed by the Termux project.
+
+Commands, servers and tokens in the screenshots are made-up examples.
+// Capabilities
+
+## What it does
+
+- Run on demand. Tap an entry, unlock, and it runs in Termux.
+- See the result. Every run ends with one line: all commands succeeded, or which line failed. Failures wait for you to press Enter.
+- Per-command behaviour. Keep a successful session open, be notified when it finishes, or hide the output.
+- Reorder commands by dragging.
+- Widget and Tasker. Both only ever show an authentication prompt. Nothing runs unattended.
+- Back up and restore the whole vault as one line of encrypted text.
+
+// Procedure
+
+## How a command reaches Termux
+
+- 01You unlock your vault. The passphrase goes through Argon2id and unwraps the vault key.
+
+- 02Termux Vault checks that the installed Termux still has the signing certificate you trusted.
+
+- 03It opens a one-time listener on 127.0.0.1 and starts Termux with only a fixed bootstrap, two random one-run tokens and the command's title. The command itself is never in the Intent.
+
+- 04Termux and Termux Vault prove to each other that they hold the tokens. Only then is the command sent, through memory and an anonymous pipe: never a file, an argument or an environment variable.
+
+- 05Termux Vault wipes its copy. The whole exchange has a strict 12-second deadline.
+
+// Threat model
+
+## What it protects against, and what it does not
+
+Protects against | Does not protect against | 
+Anyone who gets your vault file or a backup: commands are ciphertext | A compromised phone, root access or a debugger | 
+Other apps reading commands from Intents, process arguments, files, cache, shell history or logs | A malicious or modified Termux build that you chose to trust | 
+Unattended runs: widgets and Tasker only show an authentication prompt | A keyboard or accessibility service you enabled | 
+Screenshots, overlays and tap-jacking over sensitive screens | What the command itself reveals: output, files, network requests | 
+Running a different Termux: its certificate is checked before every run | A weak passphrase: Argon2id slows guessing but cannot make it safe | 
+
+Keys: per-command AES-256-GCM keys, wrapped by a vault key, wrapped by your passphrase through Argon2id (64 MiB, 3 passes, 4 lanes). Biometric unlock uses a non-exportable Android Keystore key that accepts only Class 3 biometrics. Titles, icons and order are stored unencrypted; only the commands are encrypted.
+
+// Requirements
+
+## Before the first run
+
+- Android 11 or newer.
+- Termux installed in the same Android profile, from F-Droid or GitHub.
+- In Termux, allow other apps to run commands:mkdir -p ~/.termux
+echo "allow-external-apps=true" >> ~/.termux/termux.properties
+termux-reload-settings
+
+- The notification permission and Run commands in Termux environment. Termux Vault asks for both after you create your first vault.
+
+// Automation
+
+## Tasker
+
+Long-press an entry and choose Tasker ID. In Tasker, add a Send Intent action:
+Field | Value | 
+Action | org.androidlabs.termuxvault.RUN_ENTRY | 
+Package | org.androidlabs.termuxvault | 
+Extra | entry_id:<UUID from the dialog> | 
+Target | Broadcast Receiver | 
+
+Termux Vault answers with a notification. Tap it and unlock to run. Tasker can request a run but never decrypts or executes anything by itself.
+
+// Verification
+
+## Check the signature
+
+apksigner verify --print-certs TermuxVault-v<version>.apk
+The signing certificate SHA-256 must be:
+e8503bc245fa92e4238dd741cbc6ec87d5bf945843d6248a1364ba3c880abc37
+
+// Field guide
+
+## How to keep tokens and passwords out of your Termux history
+
+The shell has two habits that help. With HISTCONTROL=ignorespace set, bash does not record a command that starts with a space. And a script can read a token from a file with chmod 600 instead of taking it on the command line.
+Both keep the secret out of the history file. Both still leave it in plain text somewhere in Termux's home directory, where a backup, a synced dotfiles folder or anyone holding the unlocked phone can read it. To keep the command itself encrypted:
+
+- 01Install Termux and Termux Vault from F-Droid, in the same Android profile.
+
+- 02In Termux, allow other apps to run commands. The three lines are listed above, under Before the first run.
+
+- 03Create your vault with a passphrase. Make it long: it is the only thing that protects a copied vault file.
+
+- 04Add the command with the secret in it. Give it a title that does not contain the secret, because titles are not encrypted.
+
+- 05Tap the entry and unlock. The command runs in Termux and ends with one result line.
+
+- 06Remove the old copies: delete the line from ~/.bash_history, from scripts and from notes. If the token sat in plain text for a long time, replace it.
+
+A widget or a Tasker task can ask for a run, but it cannot unlock the vault: you still see the prompt. To move to a new phone, export the vault as one line of encrypted text and restore it there.
+
+// Latest release
+
+## Version 1.0.0
+
+Released 1 November 2026 · Version history → · On GitHub → · Feed →
+First public release.
+
+- Encrypted vault for Termux commands (AES-256-GCM, Argon2id), with optional Class 3 biometric unlock.
+- Run a command with one tap after you unlock; Termux receives it through an authenticated one-time handoff.
+- Completion notifications, widget and Tasker support, encrypted backup and restore.
+
+### Files
+
+- TermuxVault-v1.0.0.apk1.4 MB
+Taken from the project's public release on GitHub when this page was built.
+
+---
+
+~/androidlabs / apps / applistbackup
+
+// File 03 · Declassified
+
+# AppListBackup
+
+org.androidlabs.applistbackup
+
+A list of every app you have installed, ready for the next reset.
+
+AppListBackup writes a list of your installed apps, with versions, install dates, sources and icons, to a folder you choose. Open it on any device. Trigger it by hand, on a widget, or from your automations.
+
+- Tasker plugin
+- HTML · CSV · Markdown
+- No root
+- Android 9+
+
+F-Droid →Source →
+
+Spec sheet
+
+Package | org.androidlabs.applistbackup
+
+Version | 2.0.3
+
+Released | 9 October 2026
+
+License | GPL-3.0
+
+Requires | Android 9 or newer
+
+Network | None
+
+Root | Not needed
+
+Formats | HTML, CSV, Markdown
+
+// Key idea
+
+## Set it once. Every app on record.
+
+- 01Your automation app asks for a backup: on a schedule, when you plug in, before an update.
+
+- 02Versions, install dates, sources and icons go into HTML, CSV or Markdown.
+
+- 03The file lands in the one folder you chose. No storage permission, no network.
+
+Automation · Tasker profile
+
+WhenEvery Sunday, 03:00
+
+DoAppListBackup → Back up now
+
+FormatsHTMLCSVMarkdown
+
+Into/Documents/AppList/
+
+Result226 apps on record
+
+Also from MacroDroid, Automate, a widget, or one broadcast intent.
+
+// The problem
+
+## After a reset, nobody remembers what was installed
+
+A factory reset, a new phone or a new ROM all end the same way: weeks of noticing that an app is missing. The Play Store's library only knows the apps that came from the Play Store, and mixes them with everything you ever tried. Apps from F-Droid, from GitHub or installed by hand are on no list at all.
+AppListBackup writes that list for you. For every installed app it records the name, package name, version, install and update dates, the install source, SDK levels and the icon. You get one file in HTML, CSV or Markdown, saved to a folder you choose, that opens on any device without the app.
+It is built to run without you. Set it up once in Tasker, MacroDroid or Automate, or call it with a broadcast intent, and you always have a recent record: every week, when the phone charges, or before a system update.
+
+// Audience
+
+## Who it is for
+
+- You are about to factory-reset, flash a custom ROM or move to a new phone, and want to rebuild your setup without guessing.
+- You install apps from several sources, such as F-Droid, the Play Store and APK files, and want to know which app came from where.
+- You want a dated record of app versions, for example to see what changed before a problem started.
+- You manage several devices and want the app list of each one as CSV.
+- You already automate your phone and want the app list refreshed on a schedule.
+
+// Briefing
+
+## What it is
+
+Before a reset, a new phone or a ROM change, you want to know exactly what was installed. AppListBackup records it: package name, version, install and update dates, install source, SDK levels and the app icon. The HTML file sorts and filters in any browser, on any device.
+It does not back up the apps themselves. No APKs, no app data: only the list. Keeping the file somewhere safe, such as a synced folder, remote storage or e-mail, is up to you.
+
+// Capabilities
+
+## What it does
+
+- Backup lists with installation date, version, package name, app icon and more.
+- Export as HTML, Markdown or CSV. The HTML file sorts and filters.
+- Control how many backups are kept.
+- Choose user apps, system apps, disabled apps, and exclude individual apps.
+- A home-screen widget and progress in the notification bar.
+- No account, no network access, no root.
+
+// Automation
+
+## Trigger it from anywhere
+
+AppListBackup is a Tasker plugin, so Tasker, Automate, MacroDroid and any app that speaks the Tasker plugin protocol can run a backup. It also listens for a broadcast intent:
+Field | Value | 
+Action | org.androidlabs.applistbackup.BACKUP_ACTION | 
+Receiver | org.androidlabs.applistbackup/.BackupReceiver | 
+Optional extra | format: html, csv or md, or several separated by commas | 
+
+From a computer, over ADB:
+adb shell am broadcast -a org.androidlabs.applistbackup.BACKUP_ACTION \
+-n org.androidlabs.applistbackup/.BackupReceiver --es format html,csv
+
+// Permissions
+
+## What it asks for
+
+- To see your installed apps: that is the whole point of the list.
+- To write to the one folder you choose with Android's own picker. No broad storage access on phones.
+- Notifications, optionally, for progress.
+
+// Field guide
+
+## How to save a list of your installed apps before a factory reset
+
+Android has two partial answers. From a computer, adb shell pm list packages -3 prints the package names of the apps you installed. In the Play Store, Manage apps & device lists what came from the Play Store.
+Neither gives you names, versions, install sources and dates in one file that you can read on another device. For that:
+
+- 01Install AppListBackup from F-Droid.
+
+- 02In Settings, choose the backup folder with Android's folder picker. Pick a folder that leaves the phone, such as one your sync app uploads, or plan to copy the file yourself.
+
+- 03Choose the formats. HTML is the one to read later. CSV suits a spreadsheet.
+
+- 04Tap Back up now. The viewer opens with the result.
+
+- 05Before the reset, make sure the file is somewhere other than the phone: a computer, a synced folder or an e-mail to yourself.
+
+- 06After the reset, open the HTML file in any browser, sort or filter it, and reinstall what you need.
+
+The list is a record, not a restore. AppListBackup saves no APK files and no app data, so run your usual backup as well. To keep the record current without thinking about it, let Tasker, MacroDroid or Automate run it on a schedule, as described under Trigger it from anywhere.
+
+// Latest release
+
+## Version 2.0.3
+
+Released 9 October 2026 · Version history → · On GitHub → · Feed →
+
+### New
+
+- Exclude specific apps from backups (Settings > Excluded apps).
+- Choose which fields are exported (Settings > Exported fields). Leaving out app icons makes HTML backups much smaller.
+- Optional "latest" backup file: a fixed file name that always holds the most recent backup, alongside the timestamped ones.
+- Set a default sort field and order (Settings > Sort).
+- Share a backup from the viewer, which now opens automatically after a backup completes.
+- Separate toggles for user, system and disabled apps.
+- Copy rows from the Markdown and CSV previews.
+- Licence information and the app version code shown in Settings.
+
+### Improved
+
+- Backups started from Tasker, Locale plugins or a broadcast intent now run reliably on Android 12 and later (they are scheduled through WorkManager instead of starting a service from the background).
+- Redesigned Settings with better TalkBack support and fewer focus stops.
+- Unified Markdown and CSV formatting; opening Markdown files no longer freezes the UI.
+- Full folder path shown for Storage Access Framework (SAF) locations; cloud folders (e.g. Google Drive) show their real name.
+- The file extension ("md", "csv", "html") is accepted as a format name in Tasker and broadcast actions.
+- Note clarifying that HTML backups contain more detail than CSV or Markdown.
+
+### Fixed
+
+- Backups started from Tasker, Locale or a broadcast silently did nothing on Android 12+.
+- Disabled apps were reported as enabled (#70, #4).
+- The backup folder setting was lost after a temporary storage error, which stopped all later backups.
+- Crash when the backup folder permission had been revoked.
+- Crash when no app was available to handle a tapped link (#75).
+- The "Backup now" button in the viewer did not show progress while a backup was running.
+- Latest-backup detection and installer names across Android versions.
+
+### Files
+
+- AppListBackup-v2.0.3.apk3.2 MB
+Taken from the project's public release on GitHub when this page was built.
+
+---
+
+~/androidlabs / apps / termux-secondary-user
+
+// File 04 · Declassified
+
+>_
+
+# Termux Secondary User
+
+patch set · 0.118.3-mu1
+
+Termux, working in secondary users and profiles. User 0 stays untouched.
+
+Official Termux refuses to run in a secondary Android user with "can only be run as the primary user". This patch set makes it work on multi-user phones and GrapheneOS profiles, and changes nothing in user 0.
+
+- Pre-release
+- Magisk
+- Multi-user
+
+Releases →Source →
+
+Spec sheet
+
+Package | com.termux (Termux's own)
+
+Version | 0.118.3-mu1, based on Termux v0.118.3
+
+Released | 23 November 2026
+
+License | GPL-3.0-only
+
+Requires | Magisk, in secondary users only
+
+User 0 | Unchanged: no root, no mount
+
+Status | Pre-release, tested on a real device
+
+// Key idea
+
+## Same path. Different user.
+
+- 01In a secondary user, Termux asks Magisk for root inside its own process only.
+
+- 02One bind mount makes its data path point at this user's data.
+
+- 03Init never sees it, user 0 is untouched, and it is gone when the process ends.
+
+user 10 · com.termux
+
+~ $ echo $TERMUX__USER_ID
+10
+~ $ ls -di /data/data/com.termux \
+/data/user/10/com.termux
+278711/data/data/com.termux278711/data/user/10/com.termux~ $ grep -c /data/data /proc/1/mountinfo
+0 # init never sees it
+
+// The problem
+
+## "Termux can only be run as the primary user"
+
+Android lets you split a phone into several users or profiles, and GrapheneOS users in particular rely on that to keep parts of their life apart. Termux does not follow you there. Start it in any user other than the first one and it stops with the message "can only be run as the primary user".
+The reason is a path. Termux and every package it ships are built around /data/data/com.termux, which belongs to user 0. In another user, the app's data is somewhere else, and thousands of prebuilt packages would have to be rebuilt to match.
+Termux Secondary User solves it from the other side. Instead of changing Termux's paths, it makes the expected path point at the current user's data, with one bind mount that exists only inside the Termux process. The packages stay the same, pkg upgrade keeps working, and user 0 is not touched.
+
+// Audience
+
+## Who it is for
+
+- You use secondary users or profiles on a rooted phone and want a terminal inside them.
+- You keep work and personal use in separate Android users and need Termux in more than one.
+- You want a change you can audit: a short patch set on the official Termux source, not a fork with its own package repository.
+
+// Briefing
+
+## What it is
+
+Termux hardcodes its data path to /data/data/com.termux, which is user 0's location. In a secondary user the app's data lives in /data/user/<N>/com.termux, so upstream Termux refuses to install its bootstrap there.
+This project is a focused, auditable patch set on the official Termux source. What you install is a complete Termux, built from that source plus the patches and signed with our key. The package name stays com.termux, so Termux's packages and pkg upgrade keep working.
+It replaces official Termux. Same package name, different signing key: uninstall official Termux and its plugins in every user first. This is a clean install with no data migration.
+Independent project. Not affiliated with or endorsed by the Termux project.
+
+// Procedure
+
+## How it works
+
+- 01Termux starts and checks which Android user it is in. In user 0 it starts normally, with no root and nothing changed.
+
+- 02In a secondary user it asks Magisk for root inside its own process (su -t <pid>).
+
+- 03Safety checks: it must be inside the app's private mount namespace, never init's, and no shared mounts.
+
+- 04It bind-mounts /data/user/<N> onto /data/data inside the Termux process only.
+
+- 05It verifies inode and owner, then continues the normal Termux start. If any check fails, it unmounts and reports the error.
+
+The only change it makes is one line:
+/system/bin/mount -o bind "/data/user/$USER_ID" "/data/data"
+The mount exists only in the Termux process and disappears when that process dies. Nothing is mounted globally.
+
+// Boundaries
+
+## What it does not do
+
+- It does not touch SELinux or Android permissions.
+- It does not mount anything for other apps or for the system, and nothing survives the process.
+- It does not change Termux's package name, prefix, bootstrap or packages.
+- It adds no network code and no new Android permissions.
+- It never uses root in user 0.
+- It does not copy or move your data.
+
+// Requirements
+
+## Magisk settings that matter
+
+Setting | Use | Otherwise | 
+Multiuser Mode | User-Independent or Device Owner Managed | Device Owner Only, the default, denies root to every secondary user. Termux shows a "setup failed safely" screen. | 
+Mount Namespace Mode | Inherit Namespace | Global behaves the same. Isolated is refused with a message. | 
+
+Tested on a Google Pixel 8a with Android 17 and Magisk 31.1, in users 10 and 11 at once. Not yet tested: KernelSU, APatch, work profiles.
+
+// Known limits
+
+## Read before you install
+
+- Termux plugins are not released. In a secondary user only Termux:Styling worked in tests.
+- The mapping disappears when the Termux process dies and is set up again on the next start.
+- The first launch can wait for the Magisk prompt, up to 90 seconds.
+- No side-by-side install with official Termux, and no data migration.
+- Inherited from upstream: targetSdk 28.
+
+// Verification
+
+## Check what you install
+
+sha256sum -c SHA256SUMS.txt
+gh attestation verify <apk> --owner AndroidLabs-org
+apksigner verify --print-certs <apk>
+The signing certificate SHA-256 must be:
+dac9bda20bb9cb1a9be04fc9741d54e1ab14f09df049f911542b92e1f87c6393
+Every release ships checksums, GitHub build attestations and the full source tarball. A new release is published only if the patches apply cleanly and the tests pass.
+
+// Field guide
+
+## How to run Termux in a secondary user or profile
+
+Without root there is no way around the limit today: official Termux runs in the first user only, so the choice is to use it there.
+On a phone rooted with Magisk, this build makes it work in the other users:
+
+- 01In Magisk's settings, set Multiuser Mode to User-Independent or Device Owner Managed, and Mount Namespace Mode to Inherit Namespace.
+
+- 02Uninstall official Termux and its plugins in every user. Save what you need first, because nothing is migrated.
+
+- 03Download the APK for your device from the release page: arm64-v8a for almost every phone. Check it against SHA256SUMS.txt and the certificate fingerprint above.
+
+- 04Install it and open it in the secondary user. Approve the root request for Termux. If your Magisk version shows no prompt, grant Termux root in Magisk's Superuser tab first.
+
+- 05Check the result: echo $TERMUX__USER_ID prints the number of the user, and pkg update works as usual.
+
+In the first user nothing changes: the same build starts there like normal Termux and never asks for root.
+
+// Latest release
+
+## Version 0.118.3-mu1
+
+Released 23 November 2026 · Version history → · On GitHub → · Feed →
+Official Termux v0.118.3 with the secondary-user patch set applied. This is the first release.
+
+### What it does
+
+Makes Termux (com.termux) start and run in Android secondary users, using a process-local bind mount set up through Magisk. User 0 is unchanged and never asks for root.
+
+### Before you install
+
+- Clean install, no data migration. Uninstall official Termux and its plugins in every user first (official plugins cannot be installed next to this build, see Plugins).
+- Magisk, with Multiuser Mode = User-Independent or Device Owner Managed (the default, Device Owner Only, blocks every secondary user) and Mount Namespace Mode = Inherit Namespace. See the README.
+- Pick the APK for your device (arm64-v8a for almost every phone).
+
+### Tested
+
+- Release build, signature and certificate fingerprint.
+- Real device (Google Pixel 8a, Android 17, Magisk 31.1, 18 Nov 2026, test build): secondary users 10 and 11 (also at once), TERMUX__USER_ID, pkg update and package install, storage setup, Device Owner Managed and User-Independent modes; user 0 normal, no root request.
+- Emulator (Android 14, Magisk 26.4): root mapping, user 0, and a secondary user without root (clear setup screen, clean refusal, no crash).
+
+### Not tested yet
+
+- KernelSU/APatch, work profiles, cold RUN_COMMAND, other devices and Android versions.
+- Magisk 31.1 has no interactive root prompt: grant Termux root in the Superuser tab first (see the README).
+
+### Plugins
+
+Not supported in secondary users in this release. Six official plugins were tested in a secondary user on an emulator and only Termux:Styling works. No plugin is shipped. See the README, section Plugins.
+
+### Known limitations
+
+See the README: the mapping lasts as long as the Termux process, the first launch can wait for the Magisk prompt, and targetSdk 28 is inherited from upstream.
+Verify the download with SHA256SUMS.txt, gh attestation verify and the certificate fingerprint in the README.
+
+### Files
+
+- SHA256SUMS.txt1 kB
+- Termux-Secondary-User-0.118.3-mu1-arm64-v8a.apk29.9 MB
+- Termux-Secondary-User-0.118.3-mu1-armeabi-v7a.apk27.1 MB
+- Termux-Secondary-User-0.118.3-mu1-source.tar.gz1.8 MB
+- Termux-Secondary-User-0.118.3-mu1-universal.apk108.6 MB
+- Termux-Secondary-User-0.118.3-mu1-x86.apk29.1 MB
+- Termux-Secondary-User-0.118.3-mu1-x86_64.apk29.9 MB
+Taken from the project's public release on GitHub when this page was built.

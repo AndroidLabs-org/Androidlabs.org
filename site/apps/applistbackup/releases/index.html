@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppListBackup version history and changelog | AndroidLabs</title>
+<meta name="description" content="Every published version of AppListBackup, with release notes and download files. The latest is 2.0.3, released 9 October 2026.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png?v=5" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="../../../assets/style.css?v=13">
+<!-- seo -->
+<link rel="canonical" href="https://androidlabs.org/apps/applistbackup/releases/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0d0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="AndroidLabs releases" href="/releases.xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AndroidLabs">
+<meta property="og:title" content="AppListBackup version history and changelog | AndroidLabs">
+<meta property="og:description" content="Every published version of AppListBackup, with release notes and download files. The latest is 2.0.3, released 9 October 2026.">
+<meta property="og:url" content="https://androidlabs.org/apps/applistbackup/releases/">
+<meta property="og:image" content="https://androidlabs.org/assets/img/og-applistbackup.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AndroidLabs: software that asks for less">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AppListBackup version history and changelog | AndroidLabs">
+<meta name="twitter:description" content="Every published version of AppListBackup, with release notes and download files. The latest is 2.0.3, released 9 October 2026.">
+<meta name="twitter:image" content="https://androidlabs.org/assets/img/og-applistbackup.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AndroidLabs","item":"https://androidlabs.org/"},{"@type":"ListItem","position":2,"name":"AppListBackup","item":"https://androidlabs.org/apps/applistbackup/"},{"@type":"ListItem","position":3,"name":"Version history","item":"https://androidlabs.org/apps/applistbackup/releases/"}]},{"@type":"Organization","@id":"https://androidlabs.org/#org","name":"AndroidLabs","url":"https://androidlabs.org/","logo":"https://androidlabs.org/assets/img/icon-512.png","email":"info@androidlabs.org","sameAs":["https://github.com/AndroidLabs-org"]}]}</script>
+<!-- /seo -->
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../../../" aria-label="AndroidLabs home">
+      <img class="mark" src="../../../assets/img/logo.svg?v=13" width="30" height="31" alt="">
+      <span class="brand-text">ANDROID/LABS</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../../#apps">Apps</a>
+      <a href="../../../#protocol">Protocol</a>
+      <a href="../../../#lab">The lab</a>
+      <a href="../../../#verify">Verify</a>
+      <a href="../../../#contact">Contact</a>
+      <a class="btn-source" href="https://github.com/AndroidLabs-org" rel="noopener noreferrer"><span aria-hidden="true">&lt;&gt;</span> Source</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="dhero wrap">
+  <p class="crumb"><a href="../../../">~/androidlabs</a> / <a href="../../../#apps">apps</a> / <a href="../">applistbackup</a> / releases</p>
+  <p class="kicker">// File 03 &middot; Change log</p>
+  <h1>AppListBackup version history</h1>
+  <p class="lede">Every published version, newest first, with its release notes and files. The list is refreshed from the project's public releases on GitHub.</p>
+  <div class="cta"><a class="btn btn-primary" href="../">About AppListBackup &rarr;</a><a class="btn btn-ghost" href="/releases.xml">Release feed &rarr;</a></div>
+</section>
+<div class="wrap dbody">
+<section class="dsec" id="v2.0.3"><p class="label">// 9 October 2026</p><h2>Version 2.0.3</h2><div class="rel"><p class="rel-meta">Released <time datetime="2026-10-09">9 October 2026</time> &middot; <a href="https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v2.0.3" rel="noopener noreferrer">On GitHub &rarr;</a></p><h3>New</h3><ul class="list"><li>Exclude specific apps from backups (Settings &gt; Excluded apps).</li><li>Choose which fields are exported (Settings &gt; Exported fields). Leaving out app icons makes HTML backups much smaller.</li><li>Optional "latest" backup file: a fixed file name that always holds the most recent backup, alongside the timestamped ones.</li><li>Set a default sort field and order (Settings &gt; Sort).</li><li>Share a backup from the viewer, which now opens automatically after a backup completes.</li><li>Separate toggles for user, system and disabled apps.</li><li>Copy rows from the Markdown and CSV previews.</li><li>Licence information and the app version code shown in Settings.</li></ul><h3>Improved</h3><ul class="list"><li>Backups started from Tasker, Locale plugins or a broadcast intent now run reliably on Android 12 and later (they are scheduled through WorkManager instead of starting a service from the background).</li><li>Redesigned Settings with better TalkBack support and fewer focus stops.</li><li>Unified Markdown and CSV formatting; opening Markdown files no longer freezes the UI.</li><li>Full folder path shown for Storage Access Framework (SAF) locations; cloud folders (e.g. Google Drive) show their real name.</li><li>The file extension ("md", "csv", "html") is accepted as a format name in Tasker and broadcast actions.</li><li>Note clarifying that HTML backups contain more detail than CSV or Markdown.</li></ul><h3>Fixed</h3><ul class="list"><li>Backups started from Tasker, Locale or a broadcast silently did nothing on Android 12+.</li><li>Disabled apps were reported as enabled (#70, #4).</li><li>The backup folder setting was lost after a temporary storage error, which stopped all later backups.</li><li>Crash when the backup folder permission had been revoked.</li><li>Crash when no app was available to handle a tapped link (#75).</li><li>The "Backup now" button in the viewer did not show progress while a backup was running.</li><li>Latest-backup detection and installer names across Android versions.</li></ul><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/AppListBackup/releases/download/v2.0.3/AppListBackup-v2.0.3.apk" rel="noopener noreferrer">AppListBackup-v2.0.3.apk</a><span>3.2 MB</span></li></ul></div></section><section class="dsec" id="v2.0.2"><p class="label">// 14 April 2025</p><h2>Version 2.0.2</h2><div class="rel"><p class="rel-meta">Released <time datetime="2025-04-14">14 April 2025</time> &middot; <a href="https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v2.0.2" rel="noopener noreferrer">On GitHub &rarr;</a></p><p>No notes were published for this version.</p><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/AppListBackup/releases/download/v2.0.2/AppListBackup-v2.0.2.apk" rel="noopener noreferrer">AppListBackup-v2.0.2.apk</a><span>22.1 MB</span></li></ul></div></section><section class="dsec" id="v2.0.1"><p class="label">// 11 April 2025</p><h2>Version 2.0.1</h2><div class="rel"><p class="rel-meta">Released <time datetime="2025-04-11">11 April 2025</time> &middot; <a href="https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v2.0.1" rel="noopener noreferrer">On GitHub &rarr;</a></p><p>No notes were published for this version.</p><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/AppListBackup/releases/download/v2.0.1/AppListBackup-v2.0.1.apk" rel="noopener noreferrer">AppListBackup-v2.0.1.apk</a><span>22.1 MB</span></li></ul></div></section><section class="dsec" id="v2.0.0"><p class="label">// 9 April 2025</p><h2>Version 2.0.0</h2><div class="rel"><p class="rel-meta">Released <time datetime="2025-04-09">9 April 2025</time> &middot; <a href="https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v2.0.0" rel="noopener noreferrer">On GitHub &rarr;</a></p><p>No notes were published for this version.</p><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/AppListBackup/releases/download/v2.0.0/AppListBackup-v2.0.0.apk" rel="noopener noreferrer">AppListBackup-v2.0.0.apk</a><span>21.7 MB</span></li></ul></div></section><section class="dsec" id="v1.0.5"><p class="label">// 29 November 2024</p><h2>Version 1.0.5</h2><div class="rel"><p class="rel-meta">Released <time datetime="2024-11-29">29 November 2024</time> &middot; <a href="https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0.5" rel="noopener noreferrer">On GitHub &rarr;</a></p><p>No notes were published for this version.</p><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/AppListBackup/releases/download/v1.0.5/AppListBackup-v1.0.5.apk" rel="noopener noreferrer">AppListBackup-v1.0.5.apk</a><span>18.5 MB</span></li></ul></div></section><section class="dsec" id="v1.0.4"><p class="label">// 27 November 2024</p><h2>Version 1.0.4</h2><div class="rel"><p class="rel-meta">Released <time datetime="2024-11-27">27 November 2024</time> &middot; <a href="https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0.4" rel="noopener noreferrer">On GitHub &rarr;</a></p><p>No notes were published for this version.</p><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/AppListBackup/releases/download/v1.0.4/AppListBackup-v1.0.4.apk" rel="noopener noreferrer">AppListBackup-v1.0.4.apk</a><span>18.5 MB</span></li></ul></div></section><section class="dsec" id="v1.0.3"><p class="label">// 12 September 2024</p><h2>Version 1.0.3</h2><div class="rel"><p class="rel-meta">Released <time datetime="2024-09-12">12 September 2024</time> &middot; <a href="https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0.3" rel="noopener noreferrer">On GitHub &rarr;</a></p><p>No notes were published for this version.</p><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/AppListBackup/releases/download/v1.0.3/AppListBackup-v1.0.3.apk" rel="noopener noreferrer">AppListBackup-v1.0.3.apk</a><span>16.8 MB</span></li></ul></div></section><section class="dsec" id="v1.0.2"><p class="label">// 30 July 2024</p><h2>Version 1.0.2</h2><div class="rel"><p class="rel-meta">Released <time datetime="2024-07-30">30 July 2024</time> &middot; <a href="https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0.2" rel="noopener noreferrer">On GitHub &rarr;</a></p><p>No notes were published for this version.</p><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/AppListBackup/releases/download/v1.0.2/AppListBackup-v1.0.2.apk" rel="noopener noreferrer">AppListBackup-v1.0.2.apk</a><span>16.8 MB</span></li></ul></div></section><section class="dsec" id="v1.0.1"><p class="label">// 26 July 2024</p><h2>Version 1.0.1</h2><div class="rel"><p class="rel-meta">Released <time datetime="2024-07-26">26 July 2024</time> &middot; <a href="https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0.1" rel="noopener noreferrer">On GitHub &rarr;</a></p><p>No notes were published for this version.</p><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/AppListBackup/releases/download/v1.0.1/AppListBackup-v1.0.1.apk" rel="noopener noreferrer">AppListBackup-v1.0.1.apk</a><span>16.8 MB</span></li></ul></div></section><section class="dsec" id="v1.0"><p class="label">// 22 July 2024</p><h2>Version 1.0</h2><div class="rel"><p class="rel-meta">Released <time datetime="2024-07-22">22 July 2024</time> &middot; <a href="https://github.com/AndroidLabs-org/AppListBackup/releases/tag/v1.0" rel="noopener noreferrer">On GitHub &rarr;</a></p><p>No notes were published for this version.</p><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/AppListBackup/releases/download/v1.0/AppListBackup-v1.0.apk" rel="noopener noreferrer">AppListBackup-v1.0.apk</a><span>16.8 MB</span></li></ul></div></section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-l"><img src="../../../assets/img/logo.svg?v=13" width="22" height="23" alt=""><p>ANDROID/LABS &middot; NO COOKIES ON THIS SITE<br>COPYLEFT &middot; ALL RIGHTS REVERSED &middot; <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener noreferrer">GPL-3.0</a></p></div>
+    <p class="foot-r">Not affiliated with Google or the Termux project. Android is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</p>
+  </div>
+</footer>
+</body>
+</html>

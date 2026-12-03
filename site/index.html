@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AndroidLabs: software that asks for less</title>
+<meta name="description" content="Clean, free, open-source tools for Android. No accounts. No trackers. No names behind them.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg?v=13" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png?v=13" type="image/png" sizes="32x32">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=13">
+<!-- seo -->
+<link rel="canonical" href="https://androidlabs.org/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0d0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="AndroidLabs releases" href="/releases.xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AndroidLabs">
+<meta property="og:title" content="AndroidLabs: software that asks for less">
+<meta property="og:description" content="Clean, free, open-source tools for Android. No accounts. No trackers. No names behind them.">
+<meta property="og:url" content="https://androidlabs.org/">
+<meta property="og:image" content="https://androidlabs.org/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AndroidLabs: software that asks for less">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AndroidLabs: software that asks for less">
+<meta name="twitter:description" content="Clean, free, open-source tools for Android. No accounts. No trackers. No names behind them.">
+<meta name="twitter:image" content="https://androidlabs.org/assets/img/og-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://androidlabs.org/#org","name":"AndroidLabs","url":"https://androidlabs.org/","logo":"https://androidlabs.org/assets/img/icon-512.png","email":"info@androidlabs.org","sameAs":["https://github.com/AndroidLabs-org"]},{"@type":"WebSite","@id":"https://androidlabs.org/#site","url":"https://androidlabs.org/","name":"AndroidLabs","description":"Clean, free, open-source tools for Android. No accounts. No trackers.","publisher":{"@id":"https://androidlabs.org/#org"},"inLanguage":"en"},{"@type":"ItemList","name":"AndroidLabs projects","itemListElement":[{"@type":"ListItem","position":1,"url":"https://androidlabs.org/apps/filewall/","name":"Filewall"},{"@type":"ListItem","position":2,"url":"https://androidlabs.org/apps/termux-vault/","name":"Termux Vault"},{"@type":"ListItem","position":3,"url":"https://androidlabs.org/apps/applistbackup/","name":"AppListBackup"},{"@type":"ListItem","position":4,"url":"https://androidlabs.org/apps/termux-secondary-user/","name":"Termux Secondary User"}]}]}</script>
+<!-- /seo -->
+</head>
+<body>
+<!--
+  Reading the source? Good. That is the whole idea.
+  Every line of every app is public too: https://github.com/AndroidLabs-org
+  Found something? info@androidlabs.org
+-->
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="AndroidLabs home">
+      <img class="mark" src="assets/img/logo.svg?v=13" width="30" height="31" alt="">
+      <span class="brand-text">ANDROID/LABS</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#apps">Apps</a>
+      <a href="#protocol">Protocol</a>
+      <a href="#lab">The lab</a>
+      <a href="#verify">Verify</a>
+      <a href="#contact">Contact</a>
+      <a class="btn-source" href="https://github.com/AndroidLabs-org" rel="noopener noreferrer"><span aria-hidden="true">&lt;&gt;</span> Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="kicker">// Transmission from an independent lab</p>
+    <h1>Software that<br>asks for less.</h1>
+    <p class="lede">Clean, free, open-source tools for Android. No accounts. No trackers. No names behind them. Judge us by the code.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#apps">Browse the apps</a>
+      <a class="btn btn-ghost" href="https://f-droid.org/en/packages/org.androidlabs.filewall/" rel="noopener noreferrer">Get them on F-Droid</a>
+    </div>
+  </div>
+
+  <div class="term" aria-label="Terminal listing the published apps">
+    <div class="term-bar"><span></span><span></span><span></span><em>~/androidlabs</em></div>
+<pre class="term-body"><span class="p">$</span> ls --published<span class="row"><span>org.androidlabs.filewall</span><span class="v">v1.0.0</span></span><span class="row"><span>org.androidlabs.termuxvault</span><span class="v">v1.0.0</span></span><span class="row"><span>org.androidlabs.applistbackup</span><span class="v">v2.0.3</span></span><span class="row"><span>termux-secondary-user</span><span class="v">0.118.3-mu1</span></span><span class="p">$</span> grep -c "INTERNET" filewall/AndroidManifest.xml
+0
+<span class="p">$</span> whoami
+<span class="dim">permission denied</span><span class="cursor" aria-hidden="true"></span></pre>
+  </div>
+</section>
+
+<section class="stats" aria-label="Facts">
+  <div class="wrap stats-in">
+    <div><strong>04</strong><span>Public projects</span></div>
+    <div><strong>GPL-3.0</strong><span>Every line of it</span></div>
+    <div><strong>03</strong><span>On F-Droid</span></div>
+    <div><strong class="accent">00</strong><span>Accounts required</span></div>
+  </div>
+</section>
+
+<section id="apps" class="wrap section">
+  <div class="sec-head">
+    <div>
+      <p class="label">01 / Releases</p>
+      <h2>What leaves the lab</h2>
+    </div>
+    <p class="sec-note">Each tool does one thing, asks for the fewest permissions it can, and ships with its full source.</p>
+  </div>
+
+  <div class="cards">
+    <article class="card">
+      <div class="card-top">
+        <img src="assets/img/filewall.png" width="40" height="40" alt="">
+        <div><h3><a href="apps/filewall/">Filewall</a></h3><code>org.androidlabs.filewall</code></div>
+      </div>
+      <p class="pitch">A firewall for your files. Decide which apps may read, write or list them.</p>
+      <p class="desc">Rules per app, folder or file, evaluated top to bottom. Time-limited grants, per-request approval, PIN with biometric unlock, and an exportable access log. Plugs into Android's own file picker.</p>
+      <ul class="tags"><li class="hl">No internet permission</li><li>No root</li><li>Android 10+</li></ul>
+      <div class="links"><a class="g" href="apps/filewall/">Dossier &rarr;</a><a href="https://f-droid.org/en/packages/org.androidlabs.filewall/" rel="noopener noreferrer">F-Droid &rarr;</a><a href="https://github.com/AndroidLabs-org/Filewall" rel="noopener noreferrer">Source &rarr;</a></div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <img src="assets/img/termuxvault.png" width="40" height="40" alt="">
+        <div><h3><a href="apps/termux-vault/">Termux Vault</a></h3><code>org.androidlabs.termuxvault</code></div>
+      </div>
+      <p class="pitch">Encrypted Termux commands. Unlock, tap, run.</p>
+      <p class="desc">Tokens, VPN passwords and server lines never sit in plain text. Each command is sealed with AES-256-GCM and Argon2id, handed to Termux after unlock, then wiped from memory. Widget, Tasker and encrypted backups.</p>
+      <ul class="tags"><li class="hl">AES-256-GCM</li><li>Class 3 biometric</li><li>Android 11+</li></ul>
+      <div class="links"><a class="g" href="apps/termux-vault/">Dossier &rarr;</a><a href="https://f-droid.org/en/packages/org.androidlabs.termuxvault/" rel="noopener noreferrer">F-Droid &rarr;</a><a href="https://github.com/AndroidLabs-org/TermuxVault" rel="noopener noreferrer">Source &rarr;</a></div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <img src="assets/img/applistbackup.png" width="40" height="40" alt="">
+        <div><h3><a href="apps/applistbackup/">AppListBackup</a></h3><code>org.androidlabs.applistbackup</code></div>
+      </div>
+      <p class="pitch">A list of every app you have installed, ready for the next reset.</p>
+      <p class="desc">Versions, install dates, sources and icons in one sortable HTML file you can open anywhere. Trigger backups from Tasker, MacroDroid, Automate or a broadcast intent. No storage permission needed.</p>
+      <ul class="tags"><li class="hl">Tasker plugin</li><li>No root</li><li>Android 9+</li></ul>
+      <div class="links"><a class="g" href="apps/applistbackup/">Dossier &rarr;</a><a href="https://f-droid.org/en/packages/org.androidlabs.applistbackup/" rel="noopener noreferrer">F-Droid &rarr;</a><a href="https://github.com/AndroidLabs-org/AppListBackup" rel="noopener noreferrer">Source &rarr;</a></div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="icon-term" aria-hidden="true">&gt;_</span>
+        <div><h3><a href="apps/termux-secondary-user/">Termux Secondary User</a></h3><code>patch set &middot; 0.118.3-mu1</code></div>
+      </div>
+      <p class="pitch">Termux, working in secondary users and profiles.</p>
+      <p class="desc">Official Termux source plus a focused, auditable patch set. Fixes "can only be run as the primary user" on multi-user phones and GrapheneOS profiles. User 0 stays untouched.</p>
+      <ul class="tags"><li class="warn">Pre-release</li><li>Magisk</li><li>Multi-user</li></ul>
+      <div class="links"><a class="g" href="apps/termux-secondary-user/">Dossier &rarr;</a><a href="https://github.com/AndroidLabs-org/termux-secondary-user-patcher/releases" rel="noopener noreferrer">Releases &rarr;</a><a href="https://github.com/AndroidLabs-org/termux-secondary-user-patcher" rel="noopener noreferrer">Source &rarr;</a></div>
+    </article>
+  </div>
+
+</section>
+
+<section id="protocol" class="wrap section">
+  <p class="label">02 / Protocol</p>
+  <h2>Five rules. No exceptions.</h2>
+  <div class="rules">
+    <div><span class="rn">R.01</span><h3>No accounts</h3><p>Nothing to sign up for. Nothing to sign in to.</p></div>
+    <div><span class="rn">R.02</span><h3>No trackers</h3><p>No analytics SDKs, no ads, no telemetry.</p></div>
+    <div><span class="rn">R.03</span><h3>Least permission</h3><p>Every permission is listed, with the reason.</p></div>
+    <div><span class="rn">R.04</span><h3>Source first</h3><p>GPL-3.0, built by F-Droid from public code.</p></div>
+    <div><span class="rn accent">R.05</span><h3>No faces</h3><p>The work speaks. The workers don't need to.</p></div>
+  </div>
+</section>
+
+<section id="lab" class="wrap section lab">
+  <div>
+    <p class="label">03 / The lab</p>
+    <h2>Who we are</h2>
+  </div>
+  <div>
+    <p class="redacted-line">AndroidLabs is <span class="bar w1" role="img" aria-label="redacted" data-x="nice try"></span> people working from <span class="bar w2" role="img" aria-label="redacted" data-x="denied"></span>. We started because <span class="bar w3" role="img" aria-label="redacted" data-x="need to know"></span>.</p>
+    <p class="lab-note">What we can tell you: every app is GPL-3.0, every line of source is public, and F-Droid builds what it ships from that source. The rest stays redacted.</p>
+  </div>
+</section>
+
+<section id="verify" class="wrap section">
+  <div class="spot">
+    <div class="spot-copy">
+      <p class="label">04 / Verify</p>
+      <h2>Don't trust.<br>Verify.</h2>
+      <p class="lab-note">There are no names here to trust, only keys. Every release is signed, and each project publishes the SHA-256 fingerprint of its signing certificate. Check it before you install an APK from anywhere but F&#8209;Droid.</p>
+      <ol>
+        <li><span>01</span>Download the APK from the project's release page.</li>
+        <li><span>02</span><div>Run <code>apksigner verify --print-certs</code> on it.</div></li>
+        <li><span>03</span>Compare the digest with the one on the project's page. If it differs, do not install it.</li>
+      </ol>
+    </div>
+    <div class="term" aria-label="Signing certificate fingerprints">
+      <div class="term-bar"><span></span><span></span><span></span><em>fingerprints.sha256</em></div>
+<pre class="term-body"><span class="p">$</span> apksigner verify --print-certs *.apk
+<span class="dim"># filewall</span>
+845fe51c222dcfd69fd9fb0a8f1ad2e3
+13c08ab95f6b261c2f8c3265e2b6715e
+<span class="dim"># termux vault</span>
+e8503bc245fa92e4238dd741cbc6ec87
+d5bf945843d6248a1364ba3c880abc37
+<span class="dim"># termux secondary user</span>
+dac9bda20bb9cb1a9be04fc9741d54e1
+ab14f09df049f911542b92e1f87c6393
+<span class="p">$</span> diff expected actual
+<span class="dim"># no output. good.</span><span class="cursor" aria-hidden="true"></span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap section">
+  <div class="contact">
+    <div>
+      <p class="label">05 / Contact</p>
+      <h2>Open a channel.</h2>
+      <p class="lab-note">Bugs and ideas go to GitHub. Security reports go by e-mail. We read everything; we sign nothing with a name.</p>
+    </div>
+    <dl class="chan">
+      <div><dt>Issues</dt><dd><a href="https://github.com/AndroidLabs-org" rel="noopener noreferrer">github.com/AndroidLabs-org</a></dd></div>
+      <div><dt>Security</dt><dd><a href="mailto:info@androidlabs.org">info@androidlabs.org</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-l"><img src="assets/img/logo.svg?v=13" width="22" height="23" alt=""><p>ANDROID/LABS &middot; NO COOKIES ON THIS SITE<br>COPYLEFT &middot; ALL RIGHTS REVERSED &middot; <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener noreferrer">GPL-3.0</a></p></div>
+    <p class="foot-r">Not affiliated with Google or the Termux project. Android is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</p>
+  </div>
+</footer>
+
+</body>
+</html>

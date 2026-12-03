@@ -1,0 +1,20 @@
+androidlabs.org
+Copyright (C) AndroidLabs. Licensed under the GNU General Public License v3.0.
+
+Third-party material in this repository keeps its own license:
+
+- Space Grotesk (site/assets/fonts/space-grotesk-*.woff2)
+  SIL Open Font License 1.1. See site/assets/fonts/OFL-SpaceGrotesk.txt.
+
+- JetBrains Mono (site/assets/fonts/jetbrains-mono-*.woff2)
+  SIL Open Font License 1.1. See site/assets/fonts/OFL-JetBrainsMono.txt.
+
+- The Android robot, part of the AndroidLabs logo (site/assets/img/logo.svg and the icons
+  derived from it), is reproduced or modified from work created and shared by Google and
+  used according to terms described in the Creative Commons 3.0 Attribution License.
+  Android is a trademark of Google LLC.
+
+- Screenshots under site/assets/shots/ come from the AndroidLabs project repositories,
+  which are licensed under the GPL-3.0.
+
+AndroidLabs is not affiliated with Google or the Termux project.

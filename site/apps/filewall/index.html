@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filewall: a file firewall for Android. Control which apps can read your files | AndroidLabs</title>
+<meta name="description" content="Filewall keeps your files in its own private storage and lets other apps reach them only through your rules. It plugs into Android&#x27;s built-in file picker, so apps need no special support.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png?v=5" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="../../assets/style.css?v=13">
+<!-- seo -->
+<link rel="canonical" href="https://androidlabs.org/apps/filewall/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0d0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="AndroidLabs releases" href="/releases.xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AndroidLabs">
+<meta property="og:title" content="Filewall: a file firewall for Android. Control which apps can read your files | AndroidLabs">
+<meta property="og:description" content="A file firewall for Android: choose which apps may read, write or list your files, with per-request approval, rules and access logs. No root, no internet permission.">
+<meta property="og:url" content="https://androidlabs.org/apps/filewall/">
+<meta property="og:image" content="https://androidlabs.org/assets/img/og-filewall.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AndroidLabs: software that asks for less">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Filewall: a file firewall for Android. Control which apps can read your files | AndroidLabs">
+<meta name="twitter:description" content="A file firewall for Android: choose which apps may read, write or list your files, with per-request approval, rules and access logs. No root, no internet permission.">
+<meta name="twitter:image" content="https://androidlabs.org/assets/img/og-filewall.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://androidlabs.org/apps/filewall/#app","name":"Filewall","url":"https://androidlabs.org/apps/filewall/","description":"A file firewall for Android: choose which apps may read, write or list your files, with per-request approval, rules and access logs. No root, no internet permission.","applicationCategory":"SecurityApplication","operatingSystem":"Android 10+","softwareVersion":"1.0.0","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://f-droid.org/packages/org.androidlabs.filewall/","installUrl":"https://f-droid.org/packages/org.androidlabs.filewall/","codeRepository":"https://github.com/AndroidLabs-org/Filewall","screenshot":"https://androidlabs.org/assets/shots/fw-3-rules.jpg","datePublished":"2026-10-13","releaseNotes":"https://github.com/AndroidLabs-org/Filewall/releases/tag/v1.0.0","identifier":"org.androidlabs.filewall","author":{"@id":"https://androidlabs.org/#org"},"publisher":{"@id":"https://androidlabs.org/#org"}},{"@type":"HowTo","@id":"https://androidlabs.org/apps/filewall/#guide","name":"How to stop an Android app from reading all your files","step":[{"@type":"HowToStep","position":1,"text":"Install Filewall from F-Droid and set a PIN in its settings. The PIN is off until you set it."},{"@type":"HowToStep","position":2,"text":"Put the files you want to protect into Filewall. It appears as a storage location in Android's file picker, next to Downloads and your cloud drives."},{"@type":"HowToStep","position":3,"text":"When an app needs one of those files, choose Filewall as the location in the picker that the app opens."},{"@type":"HowToStep","position":4,"text":"Filewall shows a request card with the app's name and the file. Allow it for a time you choose, decline it, or block the app."},{"@type":"HowToStep","position":5,"text":"Look at the access log from time to time. It lists what each app asked for and whether it got it."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AndroidLabs","item":"https://androidlabs.org/"},{"@type":"ListItem","position":2,"name":"Filewall","item":"https://androidlabs.org/apps/filewall/"}]},{"@type":"Organization","@id":"https://androidlabs.org/#org","name":"AndroidLabs","url":"https://androidlabs.org/","logo":"https://androidlabs.org/assets/img/icon-512.png","email":"info@androidlabs.org","sameAs":["https://github.com/AndroidLabs-org"]}]}</script>
+<!-- /seo -->
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../../" aria-label="AndroidLabs home">
+      <img class="mark" src="../../assets/img/logo.svg?v=13" width="30" height="31" alt="">
+      <span class="brand-text">ANDROID/LABS</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../#apps">Apps</a>
+      <a href="../../#protocol">Protocol</a>
+      <a href="../../#lab">The lab</a>
+      <a href="../../#verify">Verify</a>
+      <a href="../../#contact">Contact</a>
+      <a class="btn-source" href="https://github.com/AndroidLabs-org" rel="noopener noreferrer"><span aria-hidden="true">&lt;&gt;</span> Source</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="dhero wrap">
+  <p class="crumb"><a href="../../">~/androidlabs</a> / <a href="../../#apps">apps</a> / filewall</p>
+  <div class="dhero-grid">
+    <div>
+      <p class="kicker">// File 01 &middot; Declassified</p>
+      <div class="dtitle"><img src="../../assets/img/filewall.png" width="72" height="72" alt=""><div><h1>Filewall</h1><code>org.androidlabs.filewall</code></div></div>
+      <p class="dtag">A firewall for your files. Every app knocks. You decide who enters.</p>
+      <p class="lede">Filewall keeps your files in its own private storage and lets other apps reach them only through your rules. It plugs into Android&#x27;s built-in file picker, so apps need no special support.</p>
+      <ul class="tags"><li class="hl">No internet permission</li><li class="">No root</li><li class="">Android 10+</li></ul>
+      <div class="cta"><a class="btn btn-primary" href="https://f-droid.org/en/packages/org.androidlabs.filewall/" rel="noopener noreferrer">F-Droid &rarr;</a><a class="btn btn-ghost" href="https://github.com/AndroidLabs-org/Filewall" rel="noopener noreferrer">Source &rarr;</a><a class="btn btn-ghost" href="https://github.com/AndroidLabs-org/Filewall/releases" rel="noopener noreferrer">Releases &rarr;</a></div>
+    </div>
+    <aside class="spec" aria-label="Specification">
+      <p class="req-label">Spec sheet</p>
+      <dl><div><dt>Package</dt><dd><code>org.androidlabs.filewall</code></dd></div><div><dt>Version</dt><dd>1.0.0</dd></div><div><dt>Released</dt><dd><time datetime="2026-10-13">13 October 2026</time></dd></div><div><dt>License</dt><dd>GPL-3.0</dd></div><div><dt>Requires</dt><dd>Android 10 or newer</dd></div><div><dt>Network</dt><dd>None. The Internet permission is not declared.</dd></div><div><dt>Root</dt><dd>Not needed</dd></div><div><dt>Language</dt><dd>English</dd></div></dl>
+    </aside>
+  </div>
+</section>
+<div class="wrap dbody">
+  <div class="spot">
+    <div class="spot-copy">
+      <p class="label">// Key idea</p>
+      <h2>Every app knocks.<br>You decide who enters.</h2>
+      <ol>
+        <li><span>01</span>An app opens Filewall through the system file picker.</li>
+        <li><span>02</span>Your rules are checked top to bottom. First match wins.</li>
+        <li><span>03</span>No rule? You get a request card: allow for a while, decline, or block.</li>
+      </ol>
+    </div>
+    <div class="req" aria-label="Example access request card">
+      <p class="req-label">Access request</p>
+      <p class="req-title"><b>Gallery Pro</b> wants to <span class="accent">read</span></p>
+      <code class="req-path">/Documents/contracts/lease.pdf</code>
+      <div class="req-times"><span>15 min</span><span class="on">1 hour</span><span>1 day</span><span>Always</span></div>
+      <div class="req-actions"><span class="a-allow">Allow</span><span class="a-dec">Decline</span><span class="a-block">Block</span></div>
+    </div>
+  </div>
+
+<section class="dsec" id="problem"><p class="label">// The problem</p><h2>Android storage access is too broad</h2><p>Android's storage permissions are coarse. An app that holds media access or "All files access" can often read far more than the one file it needs: contracts, ID scans, tax documents, private photos. You cannot say "this app may read this one folder, for one hour", and Android keeps no record you can read of what an app opened.</p><p>Filewall turns that around. Sensitive files live in Filewall's own private storage, where no other app can reach them directly. Apps get to them only through Android's system file picker, and every request is checked against your rules first. No rule means no access until you decide.</p><p>Because it uses the Storage Access Framework that Android already has, it needs no root, no Shizuku, no VPN trick and no accessibility service. And because it does not declare the Internet permission, it cannot send your files or your logs anywhere.</p></section><section class="dsec" id="audience"><p class="label">// Audience</p><h2>Who it is for</h2><ul class="list"><li>You keep documents on your phone that a photo editor, a messenger or a scanner app has no business reading.</li><li>You want to give an app one file or one folder for a limited time, and have the access end without your help.</li><li>You want a record of which app tried to open which file, and whether it was allowed.</li><li>You hand your phone to other people and want file access behind a PIN.</li><li>You are looking for an open-source, offline alternative to "secure folder" features that are tied to an account or a phone brand.</li></ul></section>
+<section class="dsec"><p class="label">// Briefing</p><h2>What it is</h2><p>Filewall is a storage location that other apps open through the system file picker (the Storage Access Framework). Every request passes through your rules first, the way a network firewall checks packets. Nothing reaches your files unless a rule, or you, allow it.</p></section><div class="gallery"><figure><picture><source media="(prefers-color-scheme: light)" srcset="../../assets/shots/fw-1-system-file-picker-light.jpg"><img src="../../assets/shots/fw-1-system-file-picker.jpg" alt="Filewall inside the system file picker" loading="lazy" width="540" height="1200"></picture><figcaption>Filewall inside the system file picker</figcaption></figure><figure><picture><source media="(prefers-color-scheme: light)" srcset="../../assets/shots/fw-2-access-request-light.jpg"><img src="../../assets/shots/fw-2-access-request.jpg" alt="An access request from another app" loading="lazy" width="540" height="1200"></picture><figcaption>An access request from another app</figcaption></figure><figure><picture><source media="(prefers-color-scheme: light)" srcset="../../assets/shots/fw-3-rules-light.jpg"><img src="../../assets/shots/fw-3-rules.jpg" alt="Rules, evaluated top to bottom" loading="lazy" width="540" height="1200"></picture><figcaption>Rules, evaluated top to bottom</figcaption></figure><figure><picture><source media="(prefers-color-scheme: light)" srcset="../../assets/shots/fw-4-add-rule-light.jpg"><img src="../../assets/shots/fw-4-add-rule.jpg" alt="Adding a rule with a time limit" loading="lazy" width="540" height="1200"></picture><figcaption>Adding a rule with a time limit</figcaption></figure><figure><picture><source media="(prefers-color-scheme: light)" srcset="../../assets/shots/fw-5-access-logs-light.jpg"><img src="../../assets/shots/fw-5-access-logs.jpg" alt="The access log" loading="lazy" width="540" height="1200"></picture><figcaption>The access log</figcaption></figure></div><section class="dsec"><p class="label">// Procedure</p><h2>How a request is handled</h2><ol class="steps"><li><span>01</span><div>An app, or you in the system file picker, opens Filewall as a storage location.</div></li><li><span>02</span><div>Filewall checks your rules from top to bottom. The first match applies.</div></li><li><span>03</span><div>No rule covers it? You get a notification and a request card. Allow it for a time you choose (this creates a rule), decline it, or block the app for a time you choose. One decision can answer a whole batch of requests.</div></li><li><span>04</span><div>With a PIN set, other apps' access asks for it too. It stays unlocked until the screen locks.</div></li></ol></section><section class="dsec"><p class="label">// Capabilities</p><h2>What it does</h2><ul class="list grid2"><li>Rules per app, per folder or per file: allow read, write or list, or block. A rule can extend to subfolders.</li><li>Time-limited rules that expire on their own.</li><li>Optional PIN, with fingerprint or face unlock. Wrong PINs lock you out for longer each time.</li><li>An optional access log of what each app tried and why it was allowed or denied. Filter it, export it as CSV, or switch it off.</li><li>Silence mode: no dialogs or notifications, rules still enforced and logged.</li><li>No account, no analytics, no network access.</li></ul></section><section class="dsec"><p class="label">// Known limits</p><h2>Read before you rely on it</h2><ul class="list warn"><li><b>The PIN is off until you set it.</b> Without it, anyone who opens the app can change the rules.</li><li><b>There is no PIN recovery.</b> Lose it and you are locked out of the app.</li><li><b>Write on a folder also allows deleting it</b>, with everything inside, including items that have no rule of their own.</li><li><b>"Disable protection" turns block rules off.</b> Use it only briefly.</li><li><b>Your files live only in Filewall's private storage.</b> Uninstalling or clearing its data deletes them, and they are not part of Android's cloud backup. Keep copies elsewhere.</li><li><b>Filewall does not encrypt anything.</b> It protects against other apps and accidental exposure on an unlocked device, not against root access or forensic tools.</li></ul></section><section class="dsec"><p class="label">// Permissions</p><h2>Every permission, and why</h2><div class="tbl "><table><thead><tr><th>Permission</th><th>Why</th></tr></thead><tbody><tr><td><code>POST_NOTIFICATIONS</code></td><td>Tells you about access requests and blocked access. Optional.</td></tr><tr><td><code>USE_BIOMETRIC</code></td><td>Fingerprint or face unlock in addition to the PIN. Optional.</td></tr><tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Ends any open authentication session when the device restarts.</td></tr><tr><td><code>QUERY_ALL_PACKAGES</code></td><td>Lists your installed apps when you create a rule, and shows the name and icon of the app asking for access. Nothing is stored or sent anywhere.</td></tr></tbody></table></div><p class="note">Two more entries come from libraries: <code>USE_FINGERPRINT</code> (the pre-Android 9 name of the biometric permission) and an internal receiver permission only Filewall itself can hold. Only the system file picker can reach Filewall's storage: it is protected by the system-only <code>MANAGE_DOCUMENTS</code> permission.</p></section><section class="dsec"><p class="label">// Verification</p><h2>Check the signature</h2><p>Every release is signed with the same key. Before installing an APK from GitHub:</p><pre class="cmd"><code>apksigner verify --print-certs Filewall-v1.0.0.apk</code></pre><p>The SHA-256 digest of the signing certificate must be:</p><pre class="cmd"><code>845fe51c222dcfd69fd9fb0a8f1ad2e313c08ab95f6b261c2f8c3265e2b6715e</code></pre></section>
+<section class="dsec" id="guide"><p class="label">// Field guide</p><h2>How to stop an Android app from reading all your files</h2><p>Start with what Android gives you. On Android 14 and newer, the photo permission dialog offers <b>Select photos and videos</b> instead of full access: take it. Under <b>Settings &gt; Apps &gt; Special app access &gt; All files access</b>, switch off every app that does not need it. And prefer apps that open files through the system file picker, because they never hold broad storage access in the first place.</p><p>What Android cannot do is make a rule for one folder, put a time limit on it, or show you afterwards what was opened. For the files where that matters, use Filewall:</p><ol class="steps"><li><span>01</span><div>Install Filewall from F-Droid and set a PIN in its settings. The PIN is off until you set it.</div></li><li><span>02</span><div>Put the files you want to protect into Filewall. It appears as a storage location in Android's file picker, next to Downloads and your cloud drives.</div></li><li><span>03</span><div>When an app needs one of those files, choose Filewall as the location in the picker that the app opens.</div></li><li><span>04</span><div>Filewall shows a request card with the app's name and the file. Allow it for a time you choose, decline it, or block the app.</div></li><li><span>05</span><div>Look at the access log from time to time. It lists what each app asked for and whether it got it.</div></li></ol><p>Filewall protects what you keep inside it. Files in Downloads or DCIM stay under Android's normal rules until you move them in. It works with any app that opens or saves files through the system picker, and the app does not need to know that Filewall exists.</p></section>
+<section class="dsec" id="release"><p class="label">// Latest release</p><h2>Version 1.0.0</h2><div class="rel"><p class="rel-meta">Released <time datetime="2026-10-13">13 October 2026</time> &middot; <a href="releases/">Version history &rarr;</a> &middot; <a href="https://github.com/AndroidLabs-org/Filewall/releases/tag/v1.0.0" rel="noopener noreferrer">On GitHub &rarr;</a> &middot; <a href="/releases.xml">Feed &rarr;</a></p><p>First public release.</p><ul class="list"><li>SAF document provider backed by the app's private storage.</li><li>Per-app, per-folder and per-file rules, with time limits and block rules.</li><li>App PIN with throttling, optional biometric unlock, screenshots blocked on protected screens.</li><li>Access requests with batch decisions, and an optional filterable, exportable access log.</li></ul><h3>Files</h3><ul class="files"><li><a href="https://github.com/AndroidLabs-org/Filewall/releases/download/v1.0.0/Filewall-v1.0.0.apk" rel="noopener noreferrer">Filewall-v1.0.0.apk</a><span>3.7 MB</span></li></ul><p class="note">Taken from the project's public release on GitHub when this page was built.</p></div></section>
+<div class="pager" role="navigation" aria-label="Other projects"><a class="pn" href="../termux-secondary-user/"><span>&larr; File 04</span>Termux Secondary User</a><a class="pn r" href="../termux-vault/"><span>File 02 &rarr;</span>Termux Vault</a></div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-l"><img src="../../assets/img/logo.svg?v=13" width="22" height="23" alt=""><p>ANDROID/LABS &middot; NO COOKIES ON THIS SITE<br>COPYLEFT &middot; ALL RIGHTS REVERSED &middot; <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener noreferrer">GPL-3.0</a></p></div>
+    <p class="foot-r">Not affiliated with Google or the Termux project. Android is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</p>
+  </div>
+</footer>
+</body>
+</html>
